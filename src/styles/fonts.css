@@ -1,0 +1,20 @@
+/* fontes */
+
+@font-face {
+  font-family: 'ArcadianRunes';
+  src: url(../fonts/Acadian_Runes-Regular_PERSONAL_USE.ttf);
+}
+
+@font-face {
+  font-family: 'CinzelBold';
+  src: url(../fonts/Cinzel-Bold.otf);
+}
+
+@font-face {
+  font-family: 'Cinzel';
+  src: url(../fonts/Cinzel-Regular.otf);
+}
+@font-face {
+  font-family: 'BookAntiqua';
+  src: url(../fonts/book-antiqua-4.ttf);
+}

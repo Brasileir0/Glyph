@@ -1,0 +1,408 @@
+/* ═══════════════════════════════════════════
+   crud-pages.css — Characters, Items, Spells
+   Segue o mesmo design system do projeto Glyph
+   Variáveis esperadas: --bg, --surface, --border,
+                        --primary, --text, --muted
+   ═══════════════════════════════════════════ */
+
+/* ── Top bar ───────────────────────────────── */
+.crud-top-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 2rem;
+}
+
+.btn-glyph.icon-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ── Form card ─────────────────────────────── */
+.crud-form {
+  margin-top: 1.5rem;
+  text-align: left;
+}
+
+.crud-form h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+  color: var(--text);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-field.span-2 {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-family: 'Cinzel', serif;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.65rem 0.8rem;
+  color: var(--text);
+  font-size: 0.95rem;
+  outline: none;
+  font-family: 'BookAntiqua', serif;
+  transition: border-color 0.2s;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: var(--primary);
+}
+
+.form-field select option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.form-field textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Attribute grid (6 columns) */
+.attr-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (min-width: 700px) {
+  .attr-grid { grid-template-columns: repeat(6, 1fr); }
+}
+
+.form-section-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 1.2rem 0 0.5rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+
+/* Checkboxes */
+.checkbox-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.check-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.check-label input[type="checkbox"] {
+  accent-color: var(--primary);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* Form actions */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.2rem;
+}
+
+/* ── List items ────────────────────────────── */
+.crud-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.crud-item:hover {
+  border-color: var(--primary);
+}
+
+.crud-item-main {
+  padding: 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.crud-item-main .info {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.crud-item-main .name {
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+}
+
+.role-tag.secondary {
+  color: var(--muted);
+  background: rgba(156, 163, 175, 0.1);
+}
+
+.crud-item-main .right-info {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--muted);
+}
+
+/* action icon buttons */
+.icon-action {
+  background: none;
+  border: 1px solid transparent;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0.35rem;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  transition: 0.2s;
+}
+
+.icon-action:hover {
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.icon-action.danger:hover {
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #ef4444;
+}
+
+/* ── Expanded detail ───────────────────────── */
+.crud-item-detail {
+  padding: 1rem 1.2rem 1.2rem;
+  border-top: 1px solid var(--border);
+  background: rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+/* Attribute pills row */
+.attr-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.attr-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.4rem 0.8rem;
+  min-width: 50px;
+}
+
+.attr-label {
+  font-size: 0.65rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-family: 'Cinzel', serif;
+}
+
+.attr-val {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* Property / component tags */
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.prop-tag {
+  font-size: 0.75rem;
+  background: rgba(168, 85, 247, 0.1);
+  color: var(--primary);
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  border-radius: 4px;
+  padding: 0.2rem 0.6rem;
+}
+
+/* Backstory / description text */
+.backstory-text {
+  font-style: italic;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  border-left: 2px solid var(--border);
+  padding-left: 0.8rem;
+  margin: 0;
+}
+
+/* Campaign link indicator */
+.linked-campaign {
+  font-size: 0.78rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+/* ── Responsive ────────────────────────────── */
+@media (max-width: 600px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .form-field.span-2 { grid-column: 1; }
+  .crud-item-main { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+  .right-info { align-self: flex-end; }
+}
+
+/* ══ Attribute Input (Characters form) ═════════════════════════ */
+.attr-input-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 600px) {
+  .attr-input-grid { grid-template-columns: repeat(6, 1fr); }
+}
+
+.attr-input-field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.7rem 0.4rem 0.5rem;
+  transition: border-color 0.2s;
+  gap: 4px;
+}
+
+.attr-input-field:focus-within {
+  border-color: var(--primary);
+}
+
+.attr-input-label {
+  font-size: 0.6rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-family: 'Cinzel', serif;
+  text-align: center;
+}
+
+.attr-input {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text) !important;
+  width: 100% !important;
+  outline: none;
+}
+
+.attr-input-mod {
+  font-size: 0.75rem;
+  color: var(--primary);
+  font-weight: 600;
+  min-height: 1rem;
+}
+
+/* ══ Spell toggle buttons ════════════════════════════════════════ */
+.spell-toggle-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.spell-toggle {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: 0.2s;
+  font-family: 'Cinzel', serif;
+}
+
+.spell-toggle.active {
+  background: rgba(168,85,247,0.12);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.spell-toggle.active.gold {
+  background: rgba(245,158,11,0.12);
+  border-color: #f59e0b;
+  color: #f59e0b;
+}
+
+.spell-toggle.active.amber {
+  background: rgba(251,191,36,0.12);
+  border-color: #fbbf24;
+  color: #fbbf24;
+}
+
+/* ══ Field hint (currency preview) ══════════════════════════════ */
+.field-hint {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ══ Empty state ════════════════════════════════════════════════ */
+.empty-msg {
+  color: var(--muted);
+  font-style: italic;
+  text-align: center;
+  padding: 2rem 0;
+}

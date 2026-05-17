@@ -1,0 +1,95 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--surface);
+  padding: 0 6.25rem;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  height: 80px;
+  position: relative; 
+  width: 100%;
+  z-index: 1000;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+  transition: all 0.4s ease;
+}
+
+.nav-logo-img {
+  width: 2.5rem;
+  height: 2.5rem;
+  transition: all 0.4s ease;
+  filter: brightness(0) saturate(100%) invert(43%) sepia(85%) saturate(1915%) hue-rotate(244deg) brightness(101%) contrast(97%);
+}
+
+.logo-text {
+  font-family: 'ArcadianRunes';
+  font-size: 1.8rem;
+  letter-spacing: 0.2rem;
+  color: var(--text);
+  text-transform: uppercase;
+  transition: all 0.4s ease;
+}
+
+.logo-container:hover .logo-text {
+  color: var(--primary);
+  letter-spacing: 0.4rem;
+  text-shadow: 0 0 15px rgba(168, 85, 247, 0.6);
+}
+
+.logo-container:hover .nav-logo-img {
+  transform: rotate(15deg) scale(1.1);
+}
+
+.signIn {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.signIn a {
+  font-family: 'Cinzel', serif;
+  font-size: 1.1rem;
+  text-decoration: none;
+  color: var(--muted);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.signIn a:hover {
+  color: var(--text);
+  transform: scale(1.05);
+  text-shadow: 0 0 10px rgba(168, 85, 247, 0.4);
+}
+
+.nav-btn {
+  font-family: 'ArcadianRunes', sans-serif;
+  cursor: pointer;
+  color: #fff;
+  background-color: var(--primary);
+  border: none;
+  font-size: 1rem;
+  padding: 0.6rem 1.4rem;
+  border-radius: 0.4rem;
+  transition: all 0.2s ease;
+  letter-spacing: 0.1rem;
+}
+
+.nav-btn:hover {
+  filter: brightness(1.2);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(168, 85, 247, 0.5);
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0.5rem 2rem;
+  }
+  .logo-text {
+    display: none;
+  }
+}

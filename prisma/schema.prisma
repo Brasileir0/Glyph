@@ -1,0 +1,86 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  nick      String   @unique
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+
+  memberships Membership[]
+  characters  Character[]
+  notes       CampaignNote[]
+}
+
+model Campaign {
+  id         String   @id @default(uuid())
+  title      String
+  inviteCode String   @unique
+  /// Sumário/descrição curta visível na listagem de campanhas
+  summary    String?
+  /// História da campanha (visível a todos dentro da campanha; editável só pelo Mestre)
+  story      String?
+  /// ID do usuário criador (Mestre original)
+  creatorId  String?
+  createdAt  DateTime @default(now())
+
+  members    Membership[]
+  notes      CampaignNote[]
+}
+
+model Membership {
+  id         String   @id @default(uuid())
+  role       String   @default("JOGADOR")
+
+  userId     String
+  user       User     @relation(fields: [userId], references: [id])
+
+  campaignId String
+  campaign   Campaign @relation(fields: [campaignId], references: [id])
+
+  @@unique([userId, campaignId])
+}
+
+model Character {
+  id           String   @id @default(uuid())
+  name         String
+  race         String
+  charClass    String
+  level        Int      @default(1)
+  hp           Int?
+  strength     Int?
+  dexterity    Int?
+  constitution Int?
+  intelligence Int?
+  wisdom       Int?
+  charisma     Int?
+  backstory    String?
+  campaignId   String?
+  createdAt    DateTime @default(now())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+}
+
+/// Bloco de anotações pessoais por usuário × campanha (salvo no Prisma/PostgreSQL)
+model CampaignNote {
+  id         String   @id @default(uuid())
+  content    String   @default("")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  userId     String
+  user       User     @relation(fields: [userId], references: [id])
+
+  campaignId String
+  campaign   Campaign @relation(fields: [campaignId], references: [id])
+
+  @@unique([campaignId, userId])
+}

@@ -1,0 +1,189 @@
+/* ══════════════════════════════
+   DetailModal — Glyph
+   ══════════════════════════════ */
+.dmodal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(6px);
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.dmodal-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 560px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+}
+
+/* Header */
+.dmodal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1.5rem 1.5rem 1rem;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.dmodal-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.3rem;
+  color: var(--text);
+  margin: 0;
+}
+
+.dmodal-subtitle {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.dmodal-header-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.dmodal-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.4rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
+  color: var(--muted);
+}
+
+.dmodal-btn.edit:hover   { color: var(--primary); border-color: var(--primary); }
+.dmodal-btn.delete:hover { color: #ef4444;         border-color: rgba(239,68,68,0.4); }
+.dmodal-btn.close:hover  { color: var(--text);     border-color: var(--text); }
+
+/* Tabs */
+.dmodal-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.dmodal-tab {
+  flex: 1;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 0.75rem 1rem;
+  color: var(--muted);
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.dmodal-tab.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+/* Body */
+.dmodal-body {
+  padding: 1.5rem;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* modal-specific sub-components */
+.modal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Character attribute grid */
+.modal-attr-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+  margin: 1rem 0;
+}
+
+.modal-attr-big {
+  grid-column: span 4;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  background: rgba(168,85,247,0.06);
+  border: 1px solid rgba(168,85,247,0.2);
+  border-radius: 10px;
+  padding: 0.6rem 1rem;
+}
+
+.modal-attr-big .attr-label { font-family:'Cinzel',serif; font-size:0.7rem; color:var(--muted); text-transform:uppercase; }
+.modal-attr-big .attr-val   { font-size:1.4rem; font-weight:700; color:var(--primary); }
+
+.modal-attr {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.6rem 0.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.modal-attr .attr-label { font-size:0.6rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px; font-family:'Cinzel',serif; }
+.modal-attr .attr-val   { font-size:1.1rem; font-weight:700; color:var(--text); }
+.modal-attr .attr-mod   { font-size:0.75rem; color:var(--primary); font-weight:600; }
+
+/* Spell attr-val smaller */
+.attr-val-sm {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* Coin grid for items */
+.coin-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.coin-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.6rem 1rem;
+}
+
+.coin-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.coin-label { font-size:0.82rem; color:var(--muted); display:block; }
+.coin-abbr  { font-size:0.7rem;  color:var(--muted); }
+.coin-val   { font-size:1.1rem;  font-weight:700; margin-left:auto; }
+
+.coin-info { display:flex; flex-direction:column; flex:1; }

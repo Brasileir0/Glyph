@@ -1,0 +1,373 @@
+/* --- GERENCIAMENTO DE CAMPANHAS (Campaign.js) --- */
+
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+.action-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+/* Cards Estáticos - Sem Hover */
+.static-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 2rem;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.input-group-glyph {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 0.5rem;
+}
+
+.input-group-glyph input {
+  flex: 1;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.7rem;
+  color: var(--text);
+  outline: none;
+}
+
+.input-group-glyph input:focus {
+  border-color: var(--primary);
+}
+
+.btn-glyph {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Listagem de Campanhas */
+.list-section {
+  margin-top: 4rem;
+}
+
+.list-section h2 {
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+}
+
+.campaign-grid-static {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.campaign-item-static {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1.2rem;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.campaign-item-static .info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.role-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: rgba(168, 85, 247, 0.1);
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.right-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--muted);
+}
+
+.code {
+  font-family: monospace;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+.empty-msg {
+  text-align: center;
+  color: var(--muted);
+  padding: 3rem;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+}
+
+/* --- MESA DE JOGO (CampaignDetail.js) --- */
+
+.gameplayWrapper {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.gameArea {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+/* Chat na Direita conforme pedido */
+.chatArea {
+  width: 350px;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+
+.chatHeader {
+  padding: 1.2rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-weight: 600;
+}
+
+.chatMessages {
+  flex: 1;
+  padding: 1.2rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+
+.chatInputArea {
+  padding: 1.2rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 0.5rem;
+}
+
+.chatInputArea input {
+  flex: 1;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 0.6rem;
+  border-radius: 6px;
+  color: var(--text);
+}
+
+.chatInputArea button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 0.6rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Drawer de Membros Lateral */
+.membersDrawer {
+  position: fixed;
+  right: -320px;
+  top: 0;
+  width: 300px;
+  height: 100%;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  transition: transform 0.3s ease;
+  z-index: 1000;
+  padding: 2rem;
+}
+
+.membersDrawer.open {
+  transform: translateX(-320px);
+}
+
+.drawerHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.drawerHeader button {
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.mestre { color: var(--primary); font-weight: bold; margin-right: 5px; }
+.player { color: #22c55e; font-weight: bold; margin-right: 5px; }
+
+/* Botão Principal (Criar/Entrar) */
+.btn-glyph {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+/* Único lugar com hover: os botões */
+.btn-glyph:hover {
+  background: #9333ea; /* Um roxo levemente mais escuro */
+}
+
+.btn-glyph:active {
+  transform: scale(0.96); /* Efeito de clique */
+}
+
+/* --- ESTRUTURA ESTÁTICA --- */
+
+.static-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 2rem;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  /* Sem transições ou hover aqui */
+}
+
+.campaign-item-static {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1.2rem;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease; /* Apenas uma borda sutil no item da lista */
+}
+
+/* Feedback visual apenas na borda para itens da lista */
+.campaign-item-static:hover {
+  border-color: var(--primary);
+}
+
+/* --- CHAT E GAMEPLAY (ESTÁTICO) --- */
+
+.chatInputArea button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 0.6rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.chatInputArea button:hover {
+  opacity: 0.9;
+}
+
+.chatInputArea button:active {
+  transform: scale(0.9);
+}
+
+/* Botão de abrir membros */
+.memberToggle {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.memberToggle:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* Reset de qualquer animação herdada do Dashboard nos cards */
+.featureCard:hover, .memberCard:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+/* ── Summary field on Campaign create ────────────────────────── */
+.campaign-summary-input {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: var(--text);
+  font-family: 'BookAntiqua', serif;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  resize: vertical;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+  margin-top: 6px;
+}
+.campaign-summary-input:focus { border-color: var(--primary); }
+
+.campaign-summary-preview {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin: 4px 0 0;
+  line-height: 1.5;
+  padding: 0 0.5rem;
+  font-style: italic;
+}
+
+/* flex-direction for campaign-item-static when it has summary */
+.campaign-item-static {
+  flex-direction: column;
+  align-items: flex-start;
+}
+.campaign-item-static .info,
+.campaign-item-static .right-info {
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+.campaign-item-static .right-info {
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+
+/* btn-outline for Campaign.js */
+.btn-outline {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: 0.2s;
+}
+.btn-outline:hover { border-color: var(--text); color: var(--text); }

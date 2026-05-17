@@ -1,0 +1,121 @@
+* {
+  box-sizing: border-box;
+}
+
+#mainContainer {
+  width: 100%;
+  height: calc(100vh - 9.375rem);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+#mainContainer::-webkit-scrollbar {
+  display: none;
+}
+
+#content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#content h1 {
+  font-family: 'CinzelBold', serif; 
+  font-size: 2.1875rem;
+  margin-bottom: 1.875rem;
+  letter-spacing: 0.46875rem;
+  color: var(--text);
+  text-transform: uppercase;
+}
+
+#signarea {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--surface);
+  width: 37.5rem;
+  padding: 2.34375rem;
+  border-radius: 1.09375rem;
+  border: 1px solid var(--border);
+}
+
+#signarea img {
+  width: 7.8125rem;
+  height: 7.8125rem;
+  margin-bottom: 1.875rem;
+  filter: brightness(0) saturate(100%) invert(43%) sepia(85%) saturate(1915%) hue-rotate(244deg) brightness(101%) contrast(97%);
+}
+
+#inputarea a {
+  width: 100%;
+  max-width: 32rem;
+  text-decoration: none;
+  display: block; 
+}
+
+#inputarea {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 0.9375rem;
+}
+
+input {
+  width: 100%;
+  max-width: 32rem;
+  padding: 0.9375rem;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 0.3125rem;
+  color: var(--text);
+  font-size: 1.2rem;
+  text-align: center;
+  outline: none;
+  transition: 0.2s;
+  margin: 0;
+}
+
+input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.15);
+}
+
+.btn-cadastro {
+  margin-top: 1.25rem;
+  padding: 1rem;
+  width: 100%;
+  background-color: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 0.3125rem;
+  font-family: 'ArcadianRunes', sans-serif;
+  font-size: 1.328125rem;
+  cursor: pointer;
+  letter-spacing: 0.15625rem;
+  transition: all 0.3s ease;
+}
+
+.btn-cadastro:hover {
+  filter: brightness(1.2);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(168, 85, 247, 0.4);
+}
+
+.btn-cadastro:active {
+  transform: translateY(-1px);
+}
+
+@media (max-width: 650px) {
+  #signarea {
+    width: 95%;
+    padding: 1.5rem;
+  }
+  
+  #content h1 {
+    font-size: 1.6rem;
+    text-align: center;
+  }
+}
