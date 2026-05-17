@@ -126,7 +126,7 @@ PORT=3001
 ## Setup
 
 ```bash
-npm install
+npm install --legacy-peer-deps
 npx prisma migrate deploy
 npx prisma generate
 
